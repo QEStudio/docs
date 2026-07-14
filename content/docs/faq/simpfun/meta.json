@@ -1,0 +1,11 @@
+{
+  "title": "简幻欢",
+  "icon": "Boxes",
+  "description": "入门、认识、常见平台内容介绍",
+  "pages": [
+    "index",
+    "--常见相关设施--",
+    "instance",
+    "others-images"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "介绍",
+  "description": "文档站总览与各分类入口",
+  "icon": "Info",
+  "color": "#0ea5e9",
+  "default": true,
+  "order": 1
+}

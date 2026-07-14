@@ -1,0 +1,13 @@
+{
+  "title": "指南",
+  "icon": "BookOpen",
+  "description": "上手、安装、配置与教程",
+  "pages": [
+    "index",
+    "---开始使用---",
+    "installation",
+    "configuration",
+    "---进阶---",
+    "test"
+  ]
+}

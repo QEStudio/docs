@@ -1,0 +1,10 @@
+{
+  "title": "常见问题",
+  "icon": "MessageCircle",
+  "description": "入门、认识、常见平台介绍",
+  "pages": [
+    "index",
+    "---常见平台---",
+    "simpfun"
+  ]
+}

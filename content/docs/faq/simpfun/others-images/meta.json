@@ -1,0 +1,10 @@
+{
+  "title": "第三方镜像",
+  "icon": "Server",
+  "description": "常见问题",
+  "pages": [
+    "index",
+    "STEAM平台",
+    "zomboid_server"
+  ]
+}

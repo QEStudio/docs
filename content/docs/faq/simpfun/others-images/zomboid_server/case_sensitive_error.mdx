@@ -1,0 +1,223 @@
+---
+title: 大小写敏感错误
+description: 僵尸毁灭工程服务器在 Linux 环境下因文件或目录大小写不一致导致启动失败的解决方法。
+---
+
+# 大小写敏感错误
+
+## 问题来源
+
+Linux 文件系统默认**区分大小写（Case-sensitive）**，而 Windows 文件系统通常**不区分大小写（Case-insensitive）**。
+
+这意味着：
+
+例如目录实际名称为：
+
+```text
+TrueActionsDancing
+```
+
+在 **Linux** 中：
+
+```bash
+cd TrueActionsDancing    # 正常
+cd trueactionsdancing    # 没有这个文件夹
+```
+
+因为 `TrueActionsDancing` 与 `trueactionsdancing` 被认为是两个不同的目录。
+
+而在 **Windows** 中：
+
+```powershell
+cd TrueActionsDancing   # 正常
+cd trueactionsdancing   # 正常
+cd TRUEACTIONSDANCING   # 正常
+```
+
+Windows 会自动忽略大小写，因此即使输入错误的大小写，也依然能够进入目录。
+
+---
+
+## 为什么会出现这个问题？
+
+该问题通常出现在：
+
+- 安装 Workshop Mod
+- 第三方 Mod 制作者引用资源
+- Mod 打包时未考虑 Linux 大小写敏感
+
+例如：
+
+实际目录：
+
+```text
+mods/TrueActionsDancing/
+```
+
+但是 XML 或 Lua 中引用的是：
+
+```text
+mods/trueactionsdancing/
+```
+
+Windows 可以正常运行，而 Linux 服务器启动时就会提示找不到文件。
+
+---
+
+## 日志示例
+
+例如日志中出现：
+
+```text
+java.io.FileNotFoundException:
+steamapps/workshop/content/108600/3650071729/mods/trueactionsdancing/common/media/animsets/player/emote/loopedta.xml
+```
+
+同时还能看到：
+
+```text
+AnimNode.Parse threw an exception reading file:
+
+.../mods/TrueActionsDancing/common/media/AnimSets/player/emote/BobTA_Uprock_Indian_Step.xml
+```
+
+可以发现：
+
+日志中同时出现了：
+
+```text
+TrueActionsDancing
+```
+
+以及
+
+```text
+trueactionsdancing
+```
+
+还有：
+
+```text
+AnimSets
+```
+
+与
+
+```text
+animsets
+```
+
+它们仅大小写不同。
+
+Linux 会认为这是两个完全不同的目录，因此最终导致：
+
+```text
+java.io.FileNotFoundException
+```
+
+---
+
+## 如何排查？
+
+看到日志中的：
+
+```text
+FileNotFoundException
+```
+
+首先查看：
+
+```text
+没有那个文件或目录
+```
+
+然后复制日志中的路径，进入服务器对应目录。
+
+例如：
+
+```bash
+cd steamapps/workshop/content/108600/3650071729/mods
+ls
+```
+
+如果发现：
+
+```text
+TrueActionsDancing
+```
+
+而日志引用的是：
+
+```text
+trueactionsdancing
+```
+
+那么基本可以确定就是大小写问题。
+
+继续进入对应目录：
+
+```bash
+find . | grep loopedta.xml
+```
+
+或者：
+
+```bash
+find . | grep -i loopedta.xml
+```
+
+查看文件实际所在位置及名称是否一致。
+
+---
+
+## 解决方案
+
+目前没有通用的一键修复方案。
+
+通常需要根据日志提示，逐项检查：
+
+1. 文件夹名称
+2. 文件名称
+3. XML 引用路径
+4. Lua 引用路径
+5. 大小写是否完全一致
+
+确保：
+
+日志中的路径
+
+```text
+mods/trueactionsdancing/common/media/animsets/
+```
+
+与磁盘上的实际路径
+
+```text
+mods/TrueActionsDancing/common/media/AnimSets/
+```
+
+保持完全一致。
+
+根据实际情况，可以选择：
+
+- 修改目录名称；
+- 修改文件名称；
+- 修改 XML、Lua 或其他配置中的引用路径。
+
+---
+
+## 注意事项
+
+如果 Mod 更新后再次覆盖文件，修改可能会失效。
+
+建议：
+
+- 优先向 Mod 作者反馈大小写问题；
+- 或自行维护修正版；
+- Linux 服务器尽量选择维护较好的 Mod，以减少类似问题。
+
+> **提示**
+>
+> 看到 `FileNotFoundException` 时，不一定是真的没有文件。
+>
+> 很多情况下，文件其实存在，只是**文件名或目录名大小写与引用不一致**，导致 Linux 无法找到对应路径。

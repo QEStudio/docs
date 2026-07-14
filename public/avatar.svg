@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 240 240"
+   width="240"
+   height="240"
+   fill="none"
+   version="1.1"
+   id="svg7"
+   sodipodi:docname="avatar.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.0358783"
+     inkscape:cx="55.995489"
+     inkscape:cy="116.16608"
+     inkscape:window-width="1707"
+     inkscape:window-height="900"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg7" />
+  <defs
+     id="defs4">
+    <!-- Q 字母：激活蓝渐变 -->
+    <linearGradient
+       id="brand-blue"
+       x1="0%"
+       y1="0%"
+       x2="100%"
+       y2="100%">
+      <stop
+         offset="0%"
+         stop-color="#3B82F6"
+         id="stop1" />
+      <stop
+         offset="100%"
+         stop-color="#2563EB"
+         id="stop2" />
+    </linearGradient>
+    <!-- E 字母：Nuxt 绿色渐变 -->
+    <linearGradient
+       id="nuxt-green"
+       x1="160.25288"
+       y1="41.117515"
+       x2="252.96884"
+       y2="133.83348"
+       gradientTransform="matrix(1.1401463,0,0,1.7540712,-50.29667,-42.333471)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#00DC82"
+         id="stop3" />
+      <stop
+         offset="100%"
+         stop-color="#009E5F"
+         id="stop4" />
+    </linearGradient>
+    <!-- 锁定全局无缩放透明蒙版（100% 兼容移动端） -->
+    <mask
+       id="overlap-cutout-transparent"
+       maskUnits="userSpaceOnUse"
+       x="0"
+       y="0"
+       width="240"
+       height="240">
+      <!-- 白色区域保留 -->
+      <rect
+         x="0"
+         y="0"
+         width="240"
+         height="240"
+         fill="white"
+         id="rect4" />
+      <!-- 黑色区域裁切（E 字母加粗版，精准切割 Q） -->
+      <path
+         d="M 186.7 68.25 L 146.45 68.25 L 146.45 148.75 L 186.7 148.75 M 146.45 108.5 L 175.2 108.5"
+         stroke="black"
+         stroke-width="62.1"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         fill="none"
+         id="path4" />
+    </mask>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#brand-blue"
+       id="linearGradient9"
+       x1="36.049995"
+       y1="44.100026"
+       x2="164.84997"
+       y2="172.90001"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#brand-blue"
+       id="linearGradient10"
+       x1="114.25"
+       y1="122.3"
+       x2="187.85"
+       y2="195.9"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <!-- 1. 下层 Q 圆环（完美比例，应用透明蒙版） -->
+  <g
+     mask="url(#overlap-cutout-transparent)"
+     id="g6"
+     transform="matrix(1.4141775,0,0,1.4141775,-50.296668,-42.33347)">
+    <!-- Q 圆环 -->
+    <path
+       d="m 100.45,108.5 m -46,0 a 46,46 0 1 1 92,0 46,46 0 1 1 -92,0"
+       stroke="url(#brand-blue)"
+       stroke-width="36.8"
+       stroke-linecap="round"
+       fill="none"
+       id="path5"
+       style="stroke:url(#linearGradient9)" />
+    <!-- Q 斜尾巴 -->
+    <path
+       d="m 132.65,140.7 36.8,36.8"
+       stroke="url(#brand-blue)"
+       stroke-width="36.8"
+       stroke-linecap="round"
+       fill="none"
+       id="path6"
+       style="stroke:url(#linearGradient10)" />
+  </g>
+  <!-- 2. 上层 E 字母（完美比例，Nuxt 极光绿） -->
+  <path
+     d="M 213.73027,54.184142 H 156.80962 V 168.02542 h 56.92065 m -56.92065,-56.92063 h 40.65761"
+     stroke="url(#nuxt-green)"
+     stroke-width="48.7891"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     fill="none"
+     id="path7"
+     style="stroke:url(#nuxt-green)" />
+</svg>

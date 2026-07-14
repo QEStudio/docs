@@ -1,0 +1,13 @@
+{
+  "title": "介绍",
+  "icon": "Info",
+  "description": "入门、认识、常见平台介绍",
+  "pages": [
+    "---站点介绍---",
+    "index",
+    "whatcanisee",
+    "---常用平台介绍---",
+    "qestudio",
+    "simpfun"
+  ]
+}

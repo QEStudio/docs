@@ -1,0 +1,11 @@
+{
+  "title": "僵尸毁灭工程基础镜像",
+  "icon": "MessageCircle",
+  "description": "常见问题",
+  "pages": [
+    "index",
+    "---常见问题列表---",
+    "connect_error",
+    "case_sensitive_error"
+  ]
+}
