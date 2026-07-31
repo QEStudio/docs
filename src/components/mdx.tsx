@@ -12,6 +12,7 @@ import { TestimonialCard } from './testimonial-card';
 import { FeatureCard, FeatureGrid } from './feature-card';
 import { Stats } from './stats';
 import { DefinitionGrid } from './definition-grid';
+import { EnvironmentDetails } from './environment-details';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -21,6 +22,7 @@ export function getMDXComponents(components?: MDXComponents) {
     FeatureGrid,
     Stats,
     DefinitionGrid,
+    EnvironmentDetails,
     Accordion,
     Accordions,
     Info,
